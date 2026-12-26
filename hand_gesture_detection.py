@@ -5,16 +5,19 @@
 import cv2
 import numpy as np
 import mediapipe as mp
-import tensorflow as tf
-from tensorflow.keras.models import load_model
+from tf_keras.models import load_model
 
 # initialize mediapipe
 mpHands = mp.solutions.hands
 hands = mpHands.Hands(max_num_hands=1, min_detection_confidence=0.7)
 mpDraw = mp.solutions.drawing_utils
 
-# Load the gesture recognizer model
+# Load the gesture recognizer model.
+# 'mp_hand_gesture' is a legacy Keras 2 SavedModel directory. Keras 3 (bundled with
+# TF >= 2.16) dropped SavedModel support in load_model(), so load it through the
+# tf-keras compatibility package, which still reads this format.
 model = load_model('mp_hand_gesture')
+
 
 # Load class names
 f = open('gesture.names', 'r')
@@ -25,10 +28,15 @@ print(classNames)
 
 # Initialize the webcam
 cap = cv2.VideoCapture(0)
+if not cap.isOpened():
+    raise SystemExit("Could not open the webcam (device 0).")
 
 while True:
     # Read each frame from the webcam
-    _, frame = cap.read()
+    ok, frame = cap.read()
+    if not ok or frame is None:
+        print("Failed to grab a frame from the webcam; stopping.")
+        break
 
     x, y, c = frame.shape
 
@@ -58,7 +66,7 @@ while True:
             mpDraw.draw_landmarks(frame, handslms, mpHands.HAND_CONNECTIONS)
 
             # Predict gesture
-            prediction = model.predict([landmarks])
+            prediction = model.predict([landmarks], verbose=0)
             # print(prediction)
             classID = np.argmax(prediction)
             className = classNames[classID]

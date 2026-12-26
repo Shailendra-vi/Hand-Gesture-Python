@@ -1,2 +1,10 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Binary model/data files: never apply line-ending conversion.
+# keras_metadata.pb is mostly JSON and was being misdetected as text,
+# which corrupted it on checkout (LF -> CRLF).
+*.pb binary
+*.pickle binary
+variables.data-* binary
+variables.index binary

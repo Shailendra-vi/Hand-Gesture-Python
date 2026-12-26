@@ -13,10 +13,18 @@ Recognises hand gestures from a webcam in real time with Python. MediaPipe finds
 
 ## Run it
 
-Requirements: Python 3.8+ and a webcam.
+Requirements: Python 3.12 and a webcam.
+
+The pinned versions matter. `mediapipe` releases after 0.10.21 removed the legacy
+`mp.solutions` API this code is written against, and 0.10.21 in turn pins
+`protobuf<5`, which caps TensorFlow at 2.18.x. Use a virtual environment so these
+pins don't clash with other projects:
 
 ```bash
-pip install opencv-python mediapipe tensorflow numpy
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+# source .venv/bin/activate    # macOS / Linux
+pip install -r requirements.txt
 python hand_gesture_detection.py
 ```
 

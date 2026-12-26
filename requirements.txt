@@ -1,0 +1,9 @@
+# Pinned to the last versions that work together for this project:
+#  - mediapipe > 0.10.21 removed the legacy mp.solutions API this code uses
+#  - mediapipe 0.10.21 pins protobuf<5, so tensorflow must stay <= 2.18.x
+#  - tf-keras is needed to load the legacy SavedModel in mp_hand_gesture/
+mediapipe==0.10.21
+tensorflow==2.18.1
+tf-keras==2.18.0
+opencv-python==4.11.0.86
+numpy==1.26.4
